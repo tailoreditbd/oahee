@@ -7,7 +7,7 @@ if (isset($_SERVER['REDIRECT_STATUS']) && $_SERVER['REDIRECT_STATUS'] === '403'
 $base = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'])), '/');
 $requestPath = rtrim(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH), '/');
 $page = basename($requestPath);
-$pages = ['shop', 'blog', 'reviews', 'contact', 'about'];
+$pages = ['shop', 'blog', 'reviews', 'contact', 'about', 'terms-and-conditions', 'privacy-policy', 'delivery-information', 'returns-refunds'];
 $file = in_array($page, $pages, true) ? $page . '.html' : 'index.html';
 $html = file_get_contents(__DIR__ . '/' . $file);
 $html = preg_replace_callback('/\b(href|src)="([^"\r\n]*)"/', function ($match) use ($base) {

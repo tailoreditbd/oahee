@@ -22,10 +22,10 @@ RewriteRule ^$ index.php [END]
 
 # Redirect direct HTML requests to the public page URL, including in subfolders.
 RewriteCond %{THE_REQUEST} \s/+[^?\s]*\.(?:html)(?:[?\s]) [NC]
-RewriteCond %{REQUEST_URI} ^(.*/)(?:shop|blog|reviews|contact|about)\.html$
-RewriteRule ^(shop|blog|reviews|contact|about)\.html$ %1$1 [R=301,L]
+RewriteCond %{REQUEST_URI} ^(.*/)(?:shop|blog|reviews|contact|about|terms-and-conditions|privacy-policy|delivery-information|returns-refunds)\.html$
+RewriteRule ^(shop|blog|reviews|contact|about|terms-and-conditions|privacy-policy|delivery-information|returns-refunds)\.html$ %1$1 [R=301,L]
 
 # Serve the existing page without exposing its file extension.
-RewriteCond %{REQUEST_URI} ^(.*/)(?:shop|blog|reviews|contact|about)/$
-RewriteRule ^(shop|blog|reviews|contact|about)/$ %1$1 [R=301,L]
-RewriteRule ^(shop|blog|reviews|contact|about)$ index.php [END]
+RewriteCond %{REQUEST_URI} ^(.*/)(?:shop|blog|reviews|contact|about|terms-and-conditions|privacy-policy|delivery-information|returns-refunds)/$
+RewriteRule ^(shop|blog|reviews|contact|about|terms-and-conditions|privacy-policy|delivery-information|returns-refunds)/$ %1$1 [R=301,L]
+RewriteRule ^(shop|blog|reviews|contact|about|terms-and-conditions|privacy-policy|delivery-information|returns-refunds)$ index.php [END]
