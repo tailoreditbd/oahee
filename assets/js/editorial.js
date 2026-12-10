@@ -11,8 +11,9 @@
  $('#search-category').innerHTML='<option value="all">All</option>'+navCategories.map(([title,id])=>`<option value="${id}">${title}</option>`).join('');
  $('#mega-menu').innerHTML=navCategories.map(([title,id])=>`<a href="#category-tiles" data-category="${id}"><b>${title}</b></a>`).join('');
  const navToggle=$('#nav-toggle'),navigation=$('.navigation');
- function toggleNav(open){navigation.classList.toggle('nav-open',open);navToggle.setAttribute('aria-expanded',String(open));navToggle.setAttribute('aria-label',open?'Close navigation':'Open navigation');}
+ function toggleNav(open){navigation.classList.toggle('nav-open',open);navToggle.setAttribute('aria-expanded',String(open));navToggle.setAttribute('aria-label',open?'Close navigation':'Open navigation');if(open){$('#mega-menu').hidden=true;$('#all-categories').setAttribute('aria-expanded','false');}}
  navToggle.addEventListener('click',()=>toggleNav(navToggle.getAttribute('aria-expanded')!=='true'));
+ $('#all-categories').addEventListener('click',()=>toggleNav(false));
  $('#nav-links').addEventListener('click',e=>{if(e.target.closest('a'))toggleNav(false);});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&navToggle.getAttribute('aria-expanded')==='true'){toggleNav(false);navToggle.focus();}});
  document.addEventListener('click',e=>{if(!e.target.closest('header'))toggleNav(false);});
