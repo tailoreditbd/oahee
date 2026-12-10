@@ -140,3 +140,7 @@ dialog input,dialog select,dialog textarea{max-width:100%;min-width:0}
  .oahee-film-slider{min-height:400px;height:auto}
  .navigation .category-row #nav-links,.navigation .category-row .category-nav #mega-menu{max-height:65dvh}
 }
+
+/* The footer is the only bottom navigation surface. */
+.mobile-nav{display:none!important}
+@media(max-width:768px){footer{padding-bottom:28px}#toast{bottom:calc(20px + env(safe-area-inset-bottom,0px))}}
