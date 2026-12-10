@@ -7,7 +7,7 @@
  $('#search-form>span').innerHTML=icon('search');$('.search-button').innerHTML=icon('search')+'<span>Search</span>';
  document.querySelectorAll('.main-header .header-action').forEach((button,i)=>{const span=button.querySelector('span');const badge=span.querySelector('.cart-count');span.innerHTML=icon(['user','heart','bag'][i]);if(badge)span.append(badge);});
  $('#all-categories').innerHTML=icon('grid')+'<b>All Categories</b><span aria-hidden="true">⌄</span>';
- const navCategories=[...document.querySelectorAll('#category-tiles>.category-tile')].map(card=>[card.querySelector('strong').textContent,card.dataset.category]);
+ const navCategories=window.OAHEE.categories.map(category=>[category[0],category[1]]);
  $('#search-category').innerHTML='<option value="all">All</option>'+navCategories.map(([title,id])=>`<option value="${id}">${title}</option>`).join('');
  $('#mega-menu').innerHTML=navCategories.map(([title,id])=>`<a href="#category-tiles" data-category="${id}"><b>${title}</b></a>`).join('');
  const navToggle=$('#nav-toggle'),navigation=$('.navigation');

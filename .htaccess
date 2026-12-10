@@ -1,0 +1,31 @@
+Options -MultiViews -Indexes
+DirectorySlash Off
+RewriteEngine On
+RewriteOptions AllowNoSlash
+DirectoryIndex index.php
+
+# Apache does not run DirectoryIndex for slashless directory requests.
+# Handle only the storefront root through the PHP renderer.
+<If "%{REQUEST_URI} =~ m#(?i)^/oahee$#">
+    ErrorDocument 403 /oahee/index.php
+</If>
+
+# Keep the storefront home URL free of a trailing slash.
+RewriteCond %{THE_REQUEST} \s/+[^?\s]*/(?:[?\s])
+RewriteCond %{REQUEST_URI} ^(.+)/$
+RewriteRule ^$ %1 [R=301,L]
+
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteCond %{REQUEST_URI} !/$
+RewriteRule ^[^/]*$ index.php [END]
+RewriteRule ^$ index.php [END]
+
+# Redirect direct HTML requests to the public page URL, including in subfolders.
+RewriteCond %{THE_REQUEST} \s/+[^?\s]*\.(?:html)(?:[?\s]) [NC]
+RewriteCond %{REQUEST_URI} ^(.*/)(?:shop|blog|reviews|contact|about)\.html$
+RewriteRule ^(shop|blog|reviews|contact|about)\.html$ %1$1 [R=301,L]
+
+# Serve the existing page without exposing its file extension.
+RewriteCond %{REQUEST_URI} ^(.*/)(?:shop|blog|reviews|contact|about)/$
+RewriteRule ^(shop|blog|reviews|contact|about)/$ %1$1 [R=301,L]
+RewriteRule ^(shop|blog|reviews|contact|about)$ index.php [END]
